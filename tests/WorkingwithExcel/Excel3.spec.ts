@@ -1,0 +1,30 @@
+import {test , expect} from '@playwright/test'
+import myexcel from 'xlsx'
+
+test("Reading Data from Excel", async({page})=>
+{
+    function readExcel(fpath : string, sname : string)
+    {
+        const wb = myexcel.readFile(fpath);
+        const ws : any = wb.Sheets[sname];
+        const exceldata = myexcel.utils.sheet_to_json(ws , {header : 1});
+        return exceldata;
+    }
+
+  const empPrint : any = readExcel("./EmpData/EmpInfo.xlsx", "OrangeHRM");
+
+ await page.goto("http://127.0.0.1/orangehrm-2.5.0.2/login.php");
+
+    await page.locator(empPrint[1][2]).fill(empPrint[1][0]);
+    await page.locator("//input[@type='password']").fill(empPrint[1][1]);
+    await page.locator("//input[@value='Login']").click();
+
+
+    await page.waitForTimeout(3000);
+
+
+
+
+
+})
+

@@ -1,0 +1,11 @@
+{
+    "height" : 45,
+    "name"  : "Yogesh",
+    "DOB" : 121212,
+    "Nickname" : "Chinnu",
+    "UN" : "yyee",
+    "PWD" : "cypress",
+    "XUN" : "//input[@name = 'txtUserName']",
+    "XPWD" : "//input[@type='password']",
+    "XSUB" : "//input[@value='Login']"
+}
